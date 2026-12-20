@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Assignments</title>
+    <style>
+        :root {
+            --primary: #38BDF8;
+            --primary-dark: #0284C7;
+            --primary-light: #7DD3FC;
+            --bg-main: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --border: #334155;
+            --editor-bg: #111827;
+            --editor-text: #E2E8F0;
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;
+        }
+        body{
+            background: var(--bg-main);
+            color: var(--text-primary);
+            /* background: rgba(0, 0, 0, 0.888); */
+            /* color: white; */
+        }
+        .con{
+            /* height: 100vh; */
+        }
+        header{
+            /* height: 10vh; */
+            text-align: center;
+            padding:10px;
+            border-bottom: 2px solid var(--primary);
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        header h1{
+            color: var(--primary-light);
+        }
+        .box{
+            height: 90vh;
+            /* background: black; */
+            display: flex;
+        }
+        .left{
+            height: 100%;
+            width: 300px;
+            min-width: 100px;
+            padding: 20px;
+            scrollbar-width: none;
+            /* max-width: 100% ; */
+            border-right: 1px solid var(--border);
+            background-color: var(--bg-secondary);
+            /* background: black; */
+            /* display: flex;flex-direction: column;justify-content: space-evenly;align-items: center; */
+            overflow: auto;
+            /* line-height: 5; */
+            position: relative;
+            
+        }
+        .right{
+            height: 100%;width: 100%;
+            background-color: var(--editor-bg);
+            color: var(--editor-text);
+            /* background: yellow; */
+            overflow: auto;
+            scrollbar-width: thin;
+        }
+        .list{
+            height: auto;
+            width: 100%;
+            padding: 0 15px 15px 0;
+            text-align: center;
+            align-items: center;
+
+        }
+        .assignment{
+            height: auto;
+            width: 100%;
+            padding: clamp(5px,5vw,15px);
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            margin: 0 0 5px 0;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-primary);
+            display: flex;align-items: center;justify-content: center;
+            font-size: 1.2rem;
+            font-weight: normal;
+            /* margin-top: 50px; */
+            /* margin-bottom: 60px; */
+        }
+        .assignment:hover{
+            background-color: var(--primary-dark);
+        }
+        a{
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        .right h1{
+            color: var(--primary);
+            padding-bottom: 20px;
+        }
+        input{
+            display: none;
+        }
+        label{
+            cursor: pointer;
+        }
+        /* label{
+            position: absolute;
+            height: 5vh;
+            width: 180px;
+            top: 50px;
+            translate: 50% 50%;
+            cursor: pointer;
+            background: blue;
+            color: white;
+            border-radius: 99px;
+            display: flex;align-items: center;justify-content: center;
+
+        } */
+         img{
+            height: 100%;width: 80%;border: none;
+         }
+        span{
+            display: none;
+            /* transition: .5s linear; */
+            background: transparent;
+        }
+        #first:checked ~ .one,
+        #two:checked ~ .two,
+        #three:checked ~ .three,
+        #four:checked ~ .four,
+        #five:checked ~ .five,
+        #six:checked ~ .six,
+        #seven:checked ~ .seven,
+        #eight:checked ~ .eight,
+        #nine:checked ~ .nine,
+        #ten:checked ~ .ten,
+        #eleven:checked ~ .eleven,
+        #twelwe:checked ~ .twelwe,
+        #thirteen:checked ~ .thirteen,
+        #fourteen:checked ~ .fourteen{
+            display: block;
+            margin-top: 30px;
+        }
+        .b:has(input:checked) .hide{
+            display: none;
+        }
+        /* #two:checked ~ .two{
+            display: block;
+            margin-top: 30px;
+        } */
+        .b{
+            height: 80vh;
+            /* background: white; */
+            text-align: center;
+            margin: 10px 0 0 0;
+        }
+        .q{
+            width: 80%;
+            margin: auto;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            color: var(--editor-text);
+            font-size: 30px;
+            font-style: italic;
+            font-family: initial;
+            font-weight: 200;
+        }
+        
+        textarea {
+            field-sizing: content;
+            width: 80%;
+            max-width: 100%;
+            /* resize: none; */
+            background: var(--bg-main);
+            color: var(--editor-text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            line-height: 1.6;
+            font-size: 1rem;
+            font-family: Consolas, 'Courier New', monospace;
+            display: block;
+            margin: 0 auto;
+            min-height: 120px;
+            white-space: pre;
+            overflow-x: auto;
+            tab-size: 4;
+            text-align: left;
+        }
+        .hide{
+            display: flex;
+            margin: 40px;
+            /* margin-right: auto; */
+        }
+        @media (max-width: 768px) {
+            .box{ 
+                flex-direction: column; 
+                height: auto; 
+            }
+            .left {
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                flex-direction: row;
+                gap: 6px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+            }
+            .list{
+                padding: 10px;
+            }
+            .assignment{ 
+                width: 135px; 
+                flex: none; 
+                margin: 0; 
+                font-size: 1rem;
+            }
+            .right{
+                width: 100%; 
+                height: auto; 
+                min-height: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="con">
+        <header>
+            <h1>Linux Assignments</h1>
+            <p>By - Sahil Mohammad - BCA 1 Semester - Dezyne École College</p>
+        </header>
+        <div class="box">
+            <div class="left">
+                <h1 class="list">Program List</h1>
+                <label for="three" class="assignment a3">Assignment-3</label>
+                <label for="four" class="assignment a4">Assignment-4</label>
+                <label for="five" class="assignment a5">Assignment-5</label>
+                <label for="six" class="assignment a6">Assignment-6</label>
+                <label for="seven" class="assignment a7">Assignment-7</label>
+                <label for="eight" class="assignment a8">Assignment-8</label>
+                <label for="nine" class="assignment a9">Assignment-9</label>
+                <label for="ten" class="assignment a10">Assignment-10</label>
+                <label for="eleven" class="assignment a11">Assignment-11</label>
+                <label for="twelwe" class="assignment a12">Assignment-12</label>
+                <label for="thirteen" class="assignment a13">Assignment-13</label>
+                <label for="fourteen" class="assignment a14">Assignment-14</label>
+            </div>
+            <div class="right">
+                <div class="b">
+                    <h1 class="hide">Select Any Assignment To See It...</h1>
+
+
+                    <!-- ----------------------------------Assignment-03---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="three">
+                    <span class="three q">
+                        <b>Q.3 Write a shell script to input a three digit number and print sum of its digits.</b>
+                    </span>
+                    <span class="three">
+                        <h1>Shell Script</h1>
+    <textarea readonly>echo "Enter Three Digit Number"
+read number
+
+sum=0
+
+while [ $number -gt 0 ]
+do
+	digit=$((number%10))
+	sum=$((sum+digit))
+	number=$((number/10))
+done
+
+echo "Sum of Three Digit Number is $sum"</textarea>
+</span>
+
+
+                    <!-- ----------------------------------Assignment-04---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="four">
+                    <span class="four q">
+                        <b>Q.4 Write a shell script to marks of a student in 3 subjects and display his percentage.</b>
+                    </span>
+                    <span class="four">
+                        <h1>Shell Script</h1>
+<textarea readonly>echo "Marks of Subject One"
+read m1
+
+echo "Marks of Subject Two"
+read m2
+
+echo "Marks of Subject Three"
+read m3
+
+total=$((m1+m2+m3))
+per=$((total*100/300))
+
+echo "Total Marks are $total"
+echo "Percentage is $per%"</textarea>
+</span>
+                    <!-- <span class="four"><h1>OUTPUT</h1></span>
+                    <span class="four">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="imgs/assi-4-out1.png" alt="Assignment-4-output-1">
+                         <img src="imgs/assi-4-out2.png" alt="Assignment-4-output-2">
+                    </span> -->
+
+
+
+                    <!-- ----------------------------------Assignment-05---------------------------------- -->
+
+
+                    <input type="radio" name="assignment" id="five">
+                    <span class="five q">
+                        <b>Q.5 Write a shell script to input two numbers and print largest of them.</b>
+                    </span>
+<span class="five">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First Number"
+read n1
+echo "Enter Second Number"
+read n2
+
+if [ $n1 -gt $n2 ]
+then
+	echo "Largest Number is - $n1"
+else
+	echo "Largest Number is - $n2"
+fi</textarea>
+</span>
+                    <!-- <span class="five"><h1>OUTPUT</h1></span>
+                    <span class="five">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-5-output">
+                    </span> -->
+
+
+                    <!-- ----------------------------------Assignment-06---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="six">
+                    <span class="six q">
+                        <b>Q.6 Write a shell script to accept the age of three students and find out the difference between the
+                            age of eldest and youngest student.</b>
+                    </span>
+<span class="six">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Age1"
+read a1
+echo "Age2"
+read a2
+echo "Age3"
+read a3
+
+if [ $a1 -gt $a2 ] && [ $a1 -gt $a3 ]
+then
+	largest=$a1
+elif [ $a2 -gt $a1 ] && [ $a2 -gt $a3 ]
+then
+	largest=$a2
+else
+	largest=$a3
+fi
+if [ $a1 -lt $a2 ] && [ $a1 -lt $a3 ]
+then
+        younger=$a1
+elif [ $a2 -lt $a1 ] && [ $a2 -lt $a3 ]
+then
+        younger=$a2
+else
+        younger=$a3
+fi
+
+dif=$((largest-younger))
+echo "Eldest age is $largest"
+echo "Youngest Age is $younger"
+echo "Difference is $dif"</textarea>
+</span>
+                    <!-- <span class="six"><h1>OUTPUT</h1></span>
+                    <span class="six">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-6-output">
+                    </span> -->
+
+
+                    <!-- ----------------------------------Assignment-07---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="seven">
+                    <span class="seven q">
+                        <b>Q.7 Write a shell script to accept an operator and two numbers from the user and display result accordingly.</b>
+                    </span>
+<span class="seven">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First Number"
+read a
+
+echo "Enter Second Number"
+read b
+
+echo "Enter Operator (+,-,/,*)"
+read op
+
+case $op in
+        +)
+                result=$((a+b))
+                ;;
+        -)
+                result=$((a-b))
+                ;;
+        /)
+
+                result=$((a/b))
+                ;;
+        \*)
+                result=$((a*b))
+                ;;
+        *)
+                echo "Invalid Operator"
+                ;;
+esac
+
+echo "Result for ($op) is $result"</textarea>
+</span>
+                    <!-- <span class="seven"><h1>OUTPUT</h1></span>
+                    <span class="seven">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-7-output">
+                    </span> -->
+
+
+                    <!-- ----------------------------------Assignment-08---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="eight">
+                    <span class="eight q">
+                        <b>Q.8 Write a shell script to input a number and print its factorial.</b>
+                    </span>
+<span class="eight">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter Number"
+read n
+
+i=1
+fact=1
+
+while [ $i -le $n ]
+do
+        fact=$((fact*i))
+        i=$((i+1))
+done
+
+echo "Factorial of $n is $fact"</textarea>
+</span>
+                    <!-- <span class="eight"><h1>OUTPUT</h1></span>
+                    <span class="eight">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-8-output">
+                    </span> -->
+
+
+                    <!-- ----------------------------------Assignment-09---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="nine">
+                    <span class="nine q">
+                        <b>Q.9 Write a shell script to input a number and print its reverse.</b>
+                    </span>
+<span class="nine">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter a Number"
+read num
+rev=0
+temp=$num
+while [ $num -gt 0 ]
+do
+     digit=$((num%10))
+     rev=$((rev*10+digit))
+     num=$((num/10))
+done
+
+echo "Reverse of $temp is $rev"</textarea>
+</span>
+                    <!-- <span class="nine"><h1>OUTPUT</h1></span>
+                    <span class="nine">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-9-output">
+                    </span> -->
+
+
+
+                    <!-- ----------------------------------Assignment-10---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="ten">
+                    <span class="ten q">
+                        <b>Q.10 Write a shell script to input 10 numbers in an array and sort them in ascending order.</b>
+                    </span>
+<span class="ten">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter 10 Numbers"
+for ((i=0;i<10;i++))
+do
+	read arr[$i]
+done
+for((i=0;i<10;i++))
+do
+	for((j=0;j<9-i;j++))
+	do
+		if [ ${arr[$j]} -gt ${arr[$((j+1))]} ]
+		then
+			temp=${arr[$j]}
+			arr[$j]=${arr[$((j+1))]}
+			arr[$((j+1))]=$temp
+		fi
+	done
+done
+for value in "${arr[@]}"
+do
+	echo -n "$value "
+done</textarea>
+</span>
+                    <!-- <span class="ten"><h1>OUTPUT</h1></span>
+                    <span class="ten">
+                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
+                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-10-output">
+                    </span> -->
+
+
+
+                    <!-- ----------------------------------Assignment-11---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="eleven">
+                    <span class="eleven q">
+                        <b>Q.11 Write a shell script to input 10 numbers in an array and find the count of prime numbers.</b>
+                    </span>
+<span class="eleven">
+    <h1>Shell Script</h1>
+<textarea readonly>echo "Enter 10 Number"
+
+for ((i=0; i<10; i++))
+do
+        read arr[$i]
+done
+count=0
+
+for ((i=0; i<10; i++))
+do
+        num=${arr[$i]}
+        flag=0
+
+        if [ $num -gt 1 ]
+        then
+                for ((j=2; j<num; j++))
+                do
+                        if [ $((num % j)) -eq 0 ]
+                        then
+                                flag=1
+                                break
+                        fi
+                done
+                if [ $flag -eq 0 ]
+                then
+                        count=$((count+1))
+                fi
+        fi
+done
+echo "Total Prime Numbers Are = $count"</textarea>
+</span>
+
+
+
+
+                    <!-- ----------------------------------Assignment-12---------------------------------- -->
+
+
+
+
+                    <input type="radio" name="assignment" id="twelwe">
+                    <span class="twelwe q">
+                        <b>Q.12 Write a shell script to concatenate two strings.</b>
+                    </span>
+<span class="twelwe">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter First String -- "
+read s1
+echo "Enter Second String -- "
+read s2
+echo "Concatenated String is - $s1 $s2"</textarea>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-13---------------------------------- -->
+
+
+
+                    <input type="radio" name="assignment" id="thirteen">
+                    <span class="thirteen q">
+                        <b>Q.13 Write a shell script to convert a string into upper case and lower case.</b>
+                    </span>
+<span class="thirteen">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter A String"
+read s
+upper=${s^^}
+low=${s,,}
+echo "UpperCase = $upper"
+echo "LowerCase = $low"</textarea>
+</span>
+
+
+
+                    <!-- ----------------------------------Assignment-14---------------------------------- -->
+
+
+
+
+                    <input type="radio" name="assignment" id="fourteen">
+                    <span class="fourteen q">
+                        <b>Q.14 Write a shell script to print number is Armstrong or not.</b>
+                    </span>
+<span class="fourteen">
+        <h1>Shell Script</h1>
+<textarea readonly>echo "Enter A number"
+read num
+
+temp=$num
+sum=0
+len=${#num}
+
+while [ $temp -gt 0 ]
+do
+        digit=$((temp%10))
+        power=$((digit**len))
+        sum=$((sum+power))
+        temp=$((temp/10))
+done
+
+if [ $sum -eq $num ]
+then
+        echo "$num Is Armstrong Number"
+else
+        echo "$num Is Not A Armstrong Number"
+fi</textarea>
+</span>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
