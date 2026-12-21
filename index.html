@@ -199,8 +199,27 @@
         }
         .hide{
             display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
             margin: 40px;
-            /* margin-right: auto; */
+            padding-top: 8vh;
+        }
+        .hide h1{
+            padding-bottom: 0;
+        }
+        .hide .sub{
+            max-width: 520px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .hide .range{
+            padding: 6px 16px;
+            border: 1px solid var(--primary);
+            border-radius: 99px;
+            font-size: 0.95rem;
+            color: var(--primary-light);
         }
         @media (max-width: 768px) {
             .box{ 
@@ -260,7 +279,11 @@
             </div>
             <div class="right">
                 <div class="b">
-                    <h1 class="hide">Select Any Assignment To See It...</h1>
+                    <div class="hide">
+                        <h1>Welcome to My Linux Assignments</h1>
+                        <p class="sub">14 assignments covering Linux commands and shell scripts. Choose one from the Program List to see its question and source code.</p>
+                        <p class="range">Assignment-03 &rarr; Assignment-14</p>
+                    </div>
 
 
                     <!-- ----------------------------------Assignment-03---------------------------------- -->

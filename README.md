@@ -10,7 +10,7 @@
 
 ## Live 
 
-🔗 [Sahil Mohammad | Linux Assignments](https://linux-assignments-sn.netlify.app/)
+🔗 [Sahil Mohammad | Linux Assignments](https://sahil67-sn.github.io/Linux-Assignments/)
 
 ## About
 
