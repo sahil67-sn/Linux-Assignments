@@ -1,0 +1,9 @@
+$ ./assi4.sh
+Marks of Subject One
+67
+Marks of Subject Two
+67
+Marks of Subject Three
+67
+Total Marks are 201
+Percentage is 67%

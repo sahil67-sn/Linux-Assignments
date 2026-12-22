@@ -1,0 +1,6 @@
+$ ./assi12.sh
+Enter First String -- 
+Sahil
+Enter Second String -- 
+Mohammad
+Concatenated String is - Sahil Mohammad

@@ -1,0 +1,4 @@
+$ ./assi9.sh
+Enter a Number
+12345
+Reverse of 12345 is 54321

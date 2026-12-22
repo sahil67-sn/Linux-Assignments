@@ -1,0 +1,4 @@
+$ ./assi3.sh
+Enter Three Digit Number
+676
+Sum of Three Digit Number is 19

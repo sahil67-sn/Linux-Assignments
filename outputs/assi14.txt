@@ -1,0 +1,4 @@
+$ ./assi14.sh
+Enter A number
+153
+153 Is Armstrong Number

@@ -1,0 +1,5 @@
+$ ./assi13.sh
+Enter A String
+Example
+UpperCase = EXAMPLE
+LowerCase = example

@@ -1,0 +1,4 @@
+$ ./assi8.sh
+Enter Number
+5
+Factorial of 5 is 120

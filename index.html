@@ -126,9 +126,13 @@
             display: flex;align-items: center;justify-content: center;
 
         } */
-         img{
-            height: 100%;width: 80%;border: none;
-         }
+         .out{
+            width: 80%;margin: 0 auto 30px;padding: 16px;
+            background: #000;color: var(--editor-text);
+            border: 1px solid var(--border);border-radius: var(--radius);
+            font: 1rem/1.6 Consolas, 'Courier New', monospace;
+            text-align: left;overflow-x: auto;
+        }
         span{
             display: none;
             /* transition: .5s linear; */
@@ -159,7 +163,7 @@
             margin-top: 30px;
         } */
         .b{
-            height: 80vh;
+            min-height: 80vh;padding-bottom: 40px;
             /* background: white; */
             text-align: center;
             margin: 10px 0 0 0;
@@ -282,7 +286,7 @@
                     <div class="hide">
                         <h1>Welcome to My Linux Assignments</h1>
                         <p class="sub">12 assignments covering shell scripts. Choose one from the Program List to see its question and source code.</p>
-                        <p class="range">Assignment-03 &rarr; Assignment-14</p>
+                        <p class="range">Assignment-01 &rarr; Assignment-12</p>
                     </div>
 
 
@@ -308,6 +312,13 @@ do
 done
 
 echo "Sum of Three Digit Number is $sum"</textarea>
+</span>
+<span class="three">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi3.sh
+Enter Three Digit Number
+676
+Sum of Three Digit Number is 19</pre>
 </span>
 
 
@@ -335,12 +346,18 @@ per=$((total*100/300))
 echo "Total Marks are $total"
 echo "Percentage is $per%"</textarea>
 </span>
-                    <!-- <span class="four"><h1>OUTPUT</h1></span>
-                    <span class="four">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="imgs/assi-4-out1.png" alt="Assignment-4-output-1">
-                         <img src="imgs/assi-4-out2.png" alt="Assignment-4-output-2">
-                    </span> -->
+<span class="four">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi4.sh
+Marks of Subject One
+67
+Marks of Subject Two
+67
+Marks of Subject Three
+67
+Total Marks are 201
+Percentage is 67%</pre>
+</span>
 
 
 
@@ -365,11 +382,15 @@ else
 	echo "Largest Number is - $n2"
 fi</textarea>
 </span>
-                    <!-- <span class="five"><h1>OUTPUT</h1></span>
-                    <span class="five">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-5-output">
-                    </span> -->
+<span class="five">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi5.sh
+Enter First Number
+67
+Enter Second Number
+65
+Largest Number is - 67</pre>
+</span>
 
 
                     <!-- ----------------------------------Assignment-06---------------------------------- -->
@@ -414,11 +435,19 @@ echo "Eldest age is $largest"
 echo "Youngest Age is $younger"
 echo "Difference is $dif"</textarea>
 </span>
-                    <!-- <span class="six"><h1>OUTPUT</h1></span>
-                    <span class="six">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-6-output">
-                    </span> -->
+<span class="six">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi6.sh
+Age1
+45
+Age2
+43
+Age3
+41
+Eldest age is 45
+Youngest Age is 41
+Difference is 4</pre>
+</span>
 
 
                     <!-- ----------------------------------Assignment-07---------------------------------- -->
@@ -461,11 +490,17 @@ esac
 
 echo "Result for ($op) is $result"</textarea>
 </span>
-                    <!-- <span class="seven"><h1>OUTPUT</h1></span>
-                    <span class="seven">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-7-output">
-                    </span> -->
+<span class="seven">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi7.sh
+Enter First Number
+45
+Enter Second Number
+54
+Enter Operator (+,-,/,*)
++
+Result for (+) is 99</pre>
+</span>
 
 
                     <!-- ----------------------------------Assignment-08---------------------------------- -->
@@ -475,7 +510,7 @@ echo "Result for ($op) is $result"</textarea>
                     <input type="radio" name="assignment" id="eight">
                     <span class="eight q">
                         <b>Q.6 Write a shell script to input a number and print its factorial.</b>
-                    </span>6
+                    </span>
 <span class="eight">
     <h1>Shell Script</h1>
 <textarea readonly>echo "Enter Number"
@@ -492,11 +527,13 @@ done
 
 echo "Factorial of $n is $fact"</textarea>
 </span>
-                    <!-- <span class="eight"><h1>OUTPUT</h1></span>
-                    <span class="eight">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-8-output">
-                    </span> -->
+<span class="eight">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi8.sh
+Enter Number
+5
+Factorial of 5 is 120</pre>
+</span>
 
 
                     <!-- ----------------------------------Assignment-09---------------------------------- -->
@@ -522,11 +559,13 @@ done
 
 echo "Reverse of $temp is $rev"</textarea>
 </span>
-                    <!-- <span class="nine"><h1>OUTPUT</h1></span>
-                    <span class="nine">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-9-output">
-                    </span> -->
+<span class="nine">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi9.sh
+Enter a Number
+12345
+Reverse of 12345 is 54321</pre>
+</span>
 
 
 
@@ -562,11 +601,22 @@ do
 	echo -n "$value "
 done</textarea>
 </span>
-                    <!-- <span class="ten"><h1>OUTPUT</h1></span>
-                    <span class="ten">
-                        <img src="C:\Users\sahil mohammad\OneDrive\Pictures\dezyne_e_cole_college_logo.jpg" alt="">
-                         <img src="Screenshot 2026-12-06 121113.png" alt="Assignment-10-output">
-                    </span> -->
+<span class="ten">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi10.sh
+Enter 10 Numbers
+9
+8
+7
+6
+5
+4
+3
+2
+1
+0
+0 1 2 3 4 5 6 7 8 9 </pre>
+</span>
 
 
 
@@ -611,6 +661,22 @@ do
 done
 echo "Total Prime Numbers Are = $count"</textarea>
 </span>
+<span class="eleven">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi11.sh
+Enter 10 Number
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+Total Prime Numbers Are = 4</pre>
+</span>
 
 
 
@@ -632,6 +698,15 @@ echo "Enter Second String -- "
 read s2
 echo "Concatenated String is - $s1 $s2"</textarea>
 </span>
+<span class="twelwe">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi12.sh
+Enter First String -- 
+Sahil
+Enter Second String -- 
+Mohammad
+Concatenated String is - Sahil Mohammad</pre>
+</span>
 
 
 
@@ -651,6 +726,14 @@ upper=${s^^}
 low=${s,,}
 echo "UpperCase = $upper"
 echo "LowerCase = $low"</textarea>
+</span>
+<span class="thirteen">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi13.sh
+Enter A String
+Example
+UpperCase = EXAMPLE
+LowerCase = example</pre>
 </span>
 
 
@@ -687,6 +770,13 @@ then
 else
         echo "$num Is Not A Armstrong Number"
 fi</textarea>
+</span>
+<span class="fourteen">
+    <h1>Output</h1>
+    <pre class="out">$ ./assi14.sh
+Enter A number
+153
+153 Is Armstrong Number</pre>
 </span>
                     
                 </div>

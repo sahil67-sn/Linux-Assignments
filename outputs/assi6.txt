@@ -1,0 +1,10 @@
+$ ./assi6.sh
+Age1
+45
+Age2
+43
+Age3
+41
+Eldest age is 45
+Youngest Age is 41
+Difference is 4

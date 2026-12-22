@@ -1,0 +1,8 @@
+$ ./assi7.sh
+Enter First Number
+45
+Enter Second Number
+54
+Enter Operator (+,-,/,*)
++
+Result for (+) is 99

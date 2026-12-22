@@ -1,0 +1,6 @@
+$ ./assi5.sh
+Enter First Number
+67
+Enter Second Number
+65
+Largest Number is - 67
